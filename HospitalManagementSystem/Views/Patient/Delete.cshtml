@@ -1,0 +1,69 @@
+@model HospitalManagementSystem.Models.Patient
+@{
+    ViewData["Title"] = "Delete Patient";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-red"><i class="fas fa-trash"></i></div>
+        <div>
+            <h2>Delete Patient</h2>
+            <p>This action cannot be undone</p>
+        </div>
+    </div>
+    <a href="/Patient" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="delete-wrapper">
+    <div class="delete-card">
+        <div class="delete-header">
+            <div class="del-icon-wrap"><i class="fas fa-exclamation-triangle"></i></div>
+            <h3>Confirm Deletion</h3>
+            <p>Kya aap is patient ko permanently delete karna chahte hain?</p>
+        </div>
+
+        <div class="delete-body">
+            <div class="info-grid">
+                <div class="info-row">
+                    <div class="info-key">Patient ID</div>
+                    <div class="info-val">#@Model.Id</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Name</div>
+                    <div class="info-val">@Model.Name</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Age</div>
+                    <div class="info-val">@Model.Age years</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Gender</div>
+                    <div class="info-val">@Model.Gender</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Disease</div>
+                    <div class="info-val">@Model.Disease</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Admitted</div>
+                    <div class="info-val">@Model.AdmissionDate.ToString("dd MMM yyyy")</div>
+                </div>
+            </div>
+
+            <div class="delete-actions">
+                <form method="post" action="/Patient/DeleteConfirmed/@Model.Id" style="flex:1;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="fas fa-trash"></i> Haan, Delete Karo
+                    </button>
+                </form>
+                <a href="/Patient" class="btn btn-secondary" style="flex:1;justify-content:center;">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

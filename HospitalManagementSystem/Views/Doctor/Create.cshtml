@@ -1,0 +1,112 @@
+@model HospitalManagementSystem.Models.Doctor
+@{
+    ViewData["Title"] = "Add Doctor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-green"><i class="fas fa-stethoscope"></i></div>
+        <div>
+            <h2>Register New Doctor</h2>
+            <p>Add medical staff to the system</p>
+        </div>
+    </div>
+    <a href="/Doctor" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Doctors
+    </a>
+</div>
+
+<div class="form-wrapper">
+    <div class="form-card">
+        <div class="form-card-header fh-green">
+            <div class="fch-icon"><i class="fas fa-user-md"></i></div>
+            <h3>Doctor Registration Form</h3>
+            <p>Fill in doctor's professional details</p>
+        </div>
+
+        <div class="form-card-body">
+            <form method="post" action="/Doctor/Create">
+                @Html.AntiForgeryToken()
+
+                <div class="form-section-title">
+                    <i class="fas fa-id-badge"></i> Personal Details
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Full Name <span class="required">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" name="Name" class="form-control"
+                               placeholder="Doctor ka pura naam" required/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Specialization <span class="required">*</span></label>
+                    <select name="Specialization" class="form-select">
+                        <option value="General Physician">General Physician</option>
+                        <option value="Cardiologist">Cardiologist (Dil ka Specialist)</option>
+                        <option value="Neurologist">Neurologist (Dimagh ka Specialist)</option>
+                        <option value="Orthopedic">Orthopedic (Haddi ka Specialist)</option>
+                        <option value="Pediatrician">Pediatrician (Bachon ka Doctor)</option>
+                        <option value="Surgeon">Surgeon</option>
+                        <option value="Dermatologist">Dermatologist (Chamri)</option>
+                        <option value="Psychiatrist">Psychiatrist (Mental Health)</option>
+                        <option value="ENT Specialist">ENT Specialist</option>
+                        <option value="Gynecologist">Gynecologist</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Qualification</label>
+                    <div class="input-icon-wrap">
+                        <i class="fas fa-graduation-cap input-icon"></i>
+                        <input type="text" name="Qualification" class="form-control"
+                               placeholder="MBBS, FCPS, MD etc."/>
+                    </div>
+                </div>
+
+                <div class="form-section-title" style="margin-top:24px;">
+                    <i class="fas fa-address-book"></i> Contact Details
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label">Phone</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="text" name="Phone" class="form-control"
+                                   placeholder="0300-0000000"/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <div class="input-icon-wrap">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" name="Email" class="form-control"
+                                   placeholder="doctor@hms.com"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Availability</label>
+                    <select name="IsAvailable" class="form-select">
+                        <option value="true">✅ Available (Maujood)</option>
+                        <option value="false">❌ Not Available</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save"></i> Save Doctor
+                    </button>
+                    <a href="/Doctor" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

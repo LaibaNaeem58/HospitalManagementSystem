@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  hms-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-hospital-app
+    ports:
+      - "8080:80"
+    volumes:
+      # SQLite database persistent storage
+      - hms-data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+    restart: unless-stopped
+
+volumes:
+  hms-data:
+    driver: local

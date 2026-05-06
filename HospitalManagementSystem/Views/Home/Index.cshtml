@@ -1,0 +1,208 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HERO -->
+<div class="dashboard-hero mt-3">
+    <div class="hero-emoji">🏥</div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-circle text-success" style="font-size:8px"></i> System Online</div>
+        <h1>Hospital Management System</h1>
+        <p>Centralized platform for managing patients, doctors, and appointments efficiently.</p>
+        <div class="hero-actions">
+            <a href="/Patient/Create" class="btn-hero btn-hero-white">
+                <i class="fas fa-user-plus"></i> Add Patient
+            </a>
+            <a href="/Doctor/Create" class="btn-hero btn-hero-outline">
+                <i class="fas fa-stethoscope"></i> Add Doctor
+            </a>
+            <a href="/Appointment/Create" class="btn-hero btn-hero-outline">
+                <i class="fas fa-calendar-plus"></i> Book Appointment
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-card-bar bar-blue"></div>
+        <div class="stat-top">
+            <div class="stat-icon si-blue"><i class="fas fa-procedures"></i></div>
+            <span class="stat-trend trend-up"><i class="fas fa-arrow-up"></i> Active</span>
+        </div>
+        <div class="stat-num">@ViewBag.TotalPatients</div>
+        <div class="stat-label">Total Patients</div>
+        <a href="/Patient" class="stat-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-bar bar-green"></div>
+        <div class="stat-top">
+            <div class="stat-icon si-green"><i class="fas fa-user-md"></i></div>
+            <span class="stat-trend trend-up"><i class="fas fa-circle" style="font-size:8px"></i> On Duty</span>
+        </div>
+        <div class="stat-num">@ViewBag.TotalDoctors</div>
+        <div class="stat-label">Total Doctors</div>
+        <a href="/Doctor" class="stat-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-bar bar-amber"></div>
+        <div class="stat-top">
+            <div class="stat-icon si-amber"><i class="fas fa-calendar-check"></i></div>
+            <span class="stat-trend trend-info">Today</span>
+        </div>
+        <div class="stat-num">@ViewBag.TotalAppointments</div>
+        <div class="stat-label">Appointments</div>
+        <a href="/Appointment" class="stat-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-bar bar-purple"></div>
+        <div class="stat-top">
+            <div class="stat-icon si-purple"><i class="fas fa-check-circle"></i></div>
+            <span class="stat-trend trend-up">Available</span>
+        </div>
+        <div class="stat-num">@ViewBag.AvailableDoctors</div>
+        <div class="stat-label">Available Doctors</div>
+        <a href="/Doctor" class="stat-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="quick-grid">
+    <a href="/Patient/Create" class="quick-card">
+        <div class="quick-icon icon-blue"><i class="fas fa-user-plus"></i></div>
+        <div>
+            <div class="quick-text-label">Register Patient</div>
+            <div class="quick-text-sub">Add new patient record</div>
+        </div>
+        <i class="fas fa-chevron-right quick-arrow"></i>
+    </a>
+    <a href="/Doctor/Create" class="quick-card">
+        <div class="quick-icon icon-green"><i class="fas fa-stethoscope"></i></div>
+        <div>
+            <div class="quick-text-label">Add Doctor</div>
+            <div class="quick-text-sub">Register medical staff</div>
+        </div>
+        <i class="fas fa-chevron-right quick-arrow"></i>
+    </a>
+    <a href="/Appointment/Create" class="quick-card">
+        <div class="quick-icon icon-amber"><i class="fas fa-calendar-plus"></i></div>
+        <div>
+            <div class="quick-text-label">Book Appointment</div>
+            <div class="quick-text-sub">Schedule patient visit</div>
+        </div>
+        <i class="fas fa-chevron-right quick-arrow"></i>
+    </a>
+</div>
+
+<!-- RECENT RECORDS -->
+<div class="recent-grid">
+    <!-- Recent Patients -->
+    <div class="table-card">
+        <div class="table-card-header">
+            <div class="tc-title">
+                <div class="tc-title-icon icon-blue"><i class="fas fa-procedures"></i></div>
+                <div>
+                    <h3>Recent Patients</h3>
+                    <p>Last registered patients</p>
+                </div>
+            </div>
+            <a href="/Patient" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+
+        @if (ViewBag.RecentPatients != null && ((List<HospitalManagementSystem.Models.Patient>)ViewBag.RecentPatients).Any())
+        {
+            <table class="hms-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in (List<HospitalManagementSystem.Models.Patient>)ViewBag.RecentPatients)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-avatar">
+                                    <div class="row-avatar av-blue">@p.Name.Substring(0,1).ToUpper()</div>
+                                    <div>
+                                        <div class="cell-main">@p.Name</div>
+                                        <div class="cell-sub">@p.Gender</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@p.Age yrs</td>
+                            <td><span class="badge badge-blue">@p.Disease</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <span class="empty-icon">🏥</span>
+                <h4>No Patients Yet</h4>
+                <p>Start by registering your first patient</p>
+                <a href="/Patient/Create" class="btn btn-primary btn-sm">Add Patient</a>
+            </div>
+        }
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="table-card">
+        <div class="table-card-header">
+            <div class="tc-title">
+                <div class="tc-title-icon icon-amber"><i class="fas fa-calendar-check"></i></div>
+                <div>
+                    <h3>Recent Appointments</h3>
+                    <p>Latest scheduled visits</p>
+                </div>
+            </div>
+            <a href="/Appointment" class="btn btn-secondary btn-sm">View All</a>
+        </div>
+
+        @if (ViewBag.RecentAppointments != null && ((List<HospitalManagementSystem.Models.Appointment>)ViewBag.RecentAppointments).Any())
+        {
+            <table class="hms-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in (List<HospitalManagementSystem.Models.Appointment>)ViewBag.RecentAppointments)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-avatar">
+                                    <div class="row-avatar av-amber">@a.PatientName.Substring(0,1).ToUpper()</div>
+                                    <div class="cell-main">@a.PatientName</div>
+                                </div>
+                            </td>
+                            <td><div class="cell-sub">Dr. @a.DoctorName</div></td>
+                            <td><span class="badge badge-amber">@a.Date.ToString("dd MMM")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state">
+                <span class="empty-icon">📅</span>
+                <h4>No Appointments Yet</h4>
+                <p>Book the first appointment</p>
+                <a href="/Appointment/Create" class="btn btn-warning btn-sm">Book Now</a>
+            </div>
+        }
+    </div>
+</div>

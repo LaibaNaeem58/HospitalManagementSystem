@@ -1,0 +1,97 @@
+@model List<HospitalManagementSystem.Models.Appointment>
+@{
+    ViewData["Title"] = "Appointments";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-amber"><i class="fas fa-calendar-check"></i></div>
+        <div>
+            <h2>Appointments</h2>
+            <p>@(Model?.Count ?? 0) appointments scheduled</p>
+        </div>
+    </div>
+    <a href="/Appointment/Create" class="btn btn-warning">
+        <i class="fas fa-calendar-plus"></i> Book Appointment
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div class="tc-title">
+            <div class="tc-title-icon icon-amber"><i class="fas fa-calendar-alt"></i></div>
+            <div>
+                <h3>All Appointments</h3>
+                <p>Scheduled patient visits</p>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="hms-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td style="color:var(--muted);font-size:12px;">@a.Id</td>
+                        <td>
+                            <div class="cell-with-avatar">
+                                <div class="row-avatar av-amber">@a.PatientName.Substring(0,1).ToUpper()</div>
+                                <div class="cell-main">@a.PatientName</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="cell-with-avatar">
+                                <div class="row-avatar av-green">Dr</div>
+                                <div class="cell-main">Dr. @a.DoctorName</div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-blue">
+                                <i class="fas fa-calendar me-1"></i>
+                                @a.Date.ToString("dd MMM yyyy")
+                            </span>
+                        </td>
+                        <td style="max-width:180px;color:var(--muted);">
+                            @(string.IsNullOrEmpty(a.Reason) ? "—" : a.Reason)
+                        </td>
+                        <td>
+                            <span class="badge @(a.Status == "Scheduled" ? "badge-amber" : a.Status == "Completed" ? "badge-green" : "badge-red")">
+                                @a.Status
+                            </span>
+                        </td>
+                        <td>
+                            <a href="/Appointment/Delete/@a.Id" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-times"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <span class="empty-icon">📅</span>
+            <h4>No Appointments Scheduled</h4>
+            <p>Book the first appointment for a patient</p>
+            <a href="/Appointment/Create" class="btn btn-warning">
+                <i class="fas fa-calendar-plus"></i> Book First Appointment
+            </a>
+        </div>
+    }
+</div>

@@ -1,0 +1,82 @@
+@model List<HospitalManagementSystem.Models.Doctor>
+@{
+    ViewData["Title"] = "Doctors";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-green"><i class="fas fa-user-md"></i></div>
+        <div>
+            <h2>Doctor Directory</h2>
+            <p>@(Model?.Count ?? 0) doctors registered</p>
+        </div>
+    </div>
+    <a href="/Doctor/Create" class="btn btn-success">
+        <i class="fas fa-plus"></i> Add Doctor
+    </a>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="doctor-grid">
+        @foreach (var d in Model)
+        {
+            <div class="doctor-card">
+                <div class="doctor-card-accent"></div>
+                <div class="doctor-avatar">👨‍⚕️</div>
+                <div class="doctor-name">Dr. @d.Name</div>
+                <div class="doctor-spec"><i class="fas fa-award"></i> @d.Specialization</div>
+
+                <div class="doctor-details">
+                    @if (!string.IsNullOrEmpty(d.Qualification))
+                    {
+                        <div class="doctor-detail-row">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>@d.Qualification</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(d.Phone))
+                    {
+                        <div class="doctor-detail-row">
+                            <i class="fas fa-phone"></i>
+                            <span>@d.Phone</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(d.Email))
+                    {
+                        <div class="doctor-detail-row">
+                            <i class="fas fa-envelope"></i>
+                            <span>@d.Email</span>
+                        </div>
+                    }
+                    <div class="doctor-detail-row" style="justify-content:center;margin-top:8px;">
+                        <span class="avail-badge @(d.IsAvailable ? "avail-yes" : "avail-no")">
+                            <span class="avail-dot @(d.IsAvailable ? "dot-green" : "dot-red")"></span>
+                            @(d.IsAvailable ? "Available" : "Unavailable")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="doctor-card-footer">
+                    <a href="/Doctor/Delete/@d.Id" class="btn btn-outline-danger btn-sm w-100">
+                        <i class="fas fa-trash"></i> Remove Doctor
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="table-card">
+        <div class="empty-state">
+            <span class="empty-icon">👨‍⚕️</span>
+            <h4>No Doctors Registered</h4>
+            <p>Add your first doctor to get started</p>
+            <a href="/Doctor/Create" class="btn btn-success">
+                <i class="fas fa-plus"></i> Add First Doctor
+            </a>
+        </div>
+    </div>
+}

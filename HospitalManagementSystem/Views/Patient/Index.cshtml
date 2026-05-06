@@ -1,0 +1,90 @@
+@model List<HospitalManagementSystem.Models.Patient>
+@{
+    ViewData["Title"] = "Patients";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-blue"><i class="fas fa-procedures"></i></div>
+        <div>
+            <h2>Patient Records</h2>
+            <p>@(Model?.Count ?? 0) patients registered</p>
+        </div>
+    </div>
+    <a href="/Patient/Create" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Add Patient
+    </a>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <div class="tc-title">
+            <div class="tc-title-icon icon-blue"><i class="fas fa-list"></i></div>
+            <div>
+                <h3>All Patients</h3>
+                <p>Complete patient registry</p>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="hms-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Disease</th>
+                    <th>Phone</th>
+                    <th>Admission</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td style="color:var(--muted);font-size:12px;">@p.Id</td>
+                        <td>
+                            <div class="cell-with-avatar">
+                                <div class="row-avatar av-blue">@p.Name.Substring(0,1).ToUpper()</div>
+                                <div>
+                                    <div class="cell-main">@p.Name</div>
+                                    <div class="cell-sub">@p.Address</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><strong>@p.Age</strong> yrs</td>
+                        <td>
+                            <span class="badge @(p.Gender == "Male" ? "badge-male" : p.Gender == "Female" ? "badge-female" : "badge-gray")">
+                                @p.Gender
+                            </span>
+                        </td>
+                        <td><span class="badge badge-blue">@p.Disease</span></td>
+                        <td style="color:var(--muted);">@(string.IsNullOrEmpty(p.Phone) ? "—" : p.Phone)</td>
+                        <td style="color:var(--muted);font-size:12px;">@p.AdmissionDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <a href="/Patient/Delete/@p.Id" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <span class="empty-icon">🏥</span>
+            <h4>No Patients Registered</h4>
+            <p>Start by adding your first patient record</p>
+            <a href="/Patient/Create" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Add First Patient
+            </a>
+        </div>
+    }
+</div>

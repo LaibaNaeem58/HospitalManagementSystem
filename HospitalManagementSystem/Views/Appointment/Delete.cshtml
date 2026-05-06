@@ -1,0 +1,69 @@
+@model HospitalManagementSystem.Models.Appointment
+@{
+    ViewData["Title"] = "Cancel Appointment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header mt-3">
+    <div class="page-title">
+        <div class="page-icon icon-red"><i class="fas fa-calendar-times"></i></div>
+        <div>
+            <h2>Cancel Appointment</h2>
+            <p>This will permanently remove the appointment</p>
+        </div>
+    </div>
+    <a href="/Appointment" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="delete-wrapper">
+    <div class="delete-card">
+        <div class="delete-header">
+            <div class="del-icon-wrap"><i class="fas fa-calendar-times"></i></div>
+            <h3>Confirm Cancellation</h3>
+            <p>Kya aap is appointment ko cancel/delete karna chahte hain?</p>
+        </div>
+
+        <div class="delete-body">
+            <div class="info-grid">
+                <div class="info-row">
+                    <div class="info-key">Appt ID</div>
+                    <div class="info-val">#@Model.Id</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Patient</div>
+                    <div class="info-val">@Model.PatientName</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Doctor</div>
+                    <div class="info-val">Dr. @Model.DoctorName</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Date</div>
+                    <div class="info-val">@Model.Date.ToString("dd MMM yyyy")</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Reason</div>
+                    <div class="info-val">@(string.IsNullOrEmpty(Model.Reason) ? "—" : Model.Reason)</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-key">Status</div>
+                    <div class="info-val">@Model.Status</div>
+                </div>
+            </div>
+
+            <div class="delete-actions">
+                <form method="post" action="/Appointment/DeleteConfirmed/@Model.Id" style="flex:1;">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="fas fa-times"></i> Haan, Cancel Karo
+                    </button>
+                </form>
+                <a href="/Appointment" class="btn btn-secondary" style="flex:1;justify-content:center;">
+                    <i class="fas fa-arrow-left"></i> Wapas Jao
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
